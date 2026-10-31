@@ -1,9 +1,20 @@
-# 更新日志
+# Changelog
 
 ## 2026-11-01
 
-### 新增
+### Added
 
-- 由全局规则 `ask-user-question.md` 改写为独立 skill。
-- 规定结构化提问工具优先，以及改用文字编号列表的例外。
-- 规定文字列表的单层与两层编号格式。
+- Rewrote the global rule `ask-user-question.md` as a standalone skill.
+- Made the structured question tool the default, with defined exceptions for numbered text lists.
+- Defined single-level and two-level numbering for text lists.
+
+### Changed
+
+- Ask one question per reply by default, and follow any rule that limits the number of questions.
+- When a rule fixes the option order, the recommended option stays in place and only gets the recommended tag, even if the tool says to list it first.
+- When a rule fixes the options, keep their meaning, numbering, and order, do not renumber gaps, and write the wording in the output language instead of copying it verbatim.
+- Trimmed `SKILL.md`: removed the clauses on label length, tool limit values, Other, and keeping confirmation text, which the tools or the original rules already cover.
+- Translated `SKILL.md` to English. Option text and the recommended tag use the user's current language, unless a rule sets the output language.
+- Multi-select questions in text lists carry `[ ]` after each option's number. Unmarked questions are single-choice.
+- Split the README into English `README.md` and Chinese `README_CN.md`.
+- Translated `CHANGELOG.md` to English.
