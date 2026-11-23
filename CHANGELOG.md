@@ -4,12 +4,12 @@
 
 ### Added
 
-- In a reply that asks a question, only the questions and options carry numbers. Other lists use bullets or letter labels (`A`, nested `A1`, `A1a`). Options name the items they refer to, and add the title when an item must keep its number.
-- An "Examples" section with copyable formats for AskUserQuestion, a multi-select text list, and a several-question text list.
+- In a reply that asks a question, by tool or text, only questions and options carry numbers, and each answer number is unique. Other lists use bullets or letter labels (`A`, nested `A1`, `A1a`). A list that must keep its numbers is shown in a reply without a question. Options name the items they refer to.
 
 ### Changed
 
-- Replaced the abstract numbering templates with the examples.
+- Replaced the numbering templates with examples for tool questions, multi-select text questions, and grouped text questions.
+- README: the structured question tool is the default, not used in every case.
 
 ## 2026-11-01
 

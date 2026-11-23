@@ -32,17 +32,18 @@ Use a numbered text list only when:
 - The number of options or questions exceeds the AskUserQuestion limit and cannot reasonably be split (never split or merge fixed options).
 - The user cannot pick a tool answer on the spot: a headless session, a subagent, or a background session where the user can only reply by message. This does not apply when the user can answer directly in the session window.
 
-## Keep Numbers for Options
+## Numbering Questions and Options
 
-In a reply that asks a question, by tool or text, only the questions and options carry numbers, so a reply of `1` or `1a` has one meaning.
+In a reply that asks a question, by tool or text, only the questions and options carry numbers, and each answer number is unique within the reply.
 
+- One question: number the options `1.`, `2.`. Several questions, only when the rules allow: number the questions `1.`, `2.` and their options `1a.`, `1b.`, `2a.`.
 - Other lists in the reply (items, findings, steps) use bullets, or capital-letter labels when they must be referenced. Nested items extend the parent's label: `A1`, then `A1a`.
-- Options that refer to items name the label and a short title: `1. Fix A1 (login timeout) (Recommended)`. When a list must keep its numbers (it is in an earlier reply, or a rule requires them), add the title next to each item number an option uses: `1. Item 2 (login timeout)`.
+- When a list must keep its numbers, for example because a rule requires them, show it in a reply without a question and ask in a later reply.
+- Options that refer to items name the label and a short title: `1. Fix A1 (login timeout) (Recommended)`. For a numbered list in an earlier reply, add the title next to the item number: `1. Fix item 2 (login timeout)`.
 
 ## Text Lists
 
 - State the reason for using text in one sentence before the question.
-- One question: number the options `1.`, `2.`. Several questions, only when the rules allow: number the questions `1.`, `2.` and the options `1a.`, `1b.`. Each answer number is unique within the reply.
 - A multi-select question has `[ ]` after each option's number, and the user replies with several numbers, such as `1, 3`. A question without `[ ]` is single-choice.
 
 ## Examples
@@ -71,7 +72,7 @@ options:
 Text list, one multi-select question:
 
 ```
-This session runs in the background, so I am asking in text.
+You can only reply by message in this session, so I am asking in text.
 
 Found these issues:
 A. Login
@@ -80,9 +81,9 @@ A. Login
 B. Logs are not rotated.
 
 Which fixes should go in this release?
-1. [ ] A1 (login timeout) (Recommended) — Users on slow networks can log in.
-2. [ ] A2 (blank error message) — Failed logins show the reason.
-3. [ ] B (log rotation) — Disk usage stops growing.
+1. [ ] Fix A1 (login timeout) (Recommended) — Users on slow networks can log in.
+2. [ ] Fix A2 (blank error message) — Failed logins show the reason.
+3. [ ] Fix B (log rotation) — Disk usage stops growing.
 ```
 
 Text list, several questions, after the same reason and items:
