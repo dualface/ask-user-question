@@ -13,6 +13,7 @@
 - Fall back to a text list when the tool does not support the answer type the question needs, for example a multi-select question on a single-choice tool.
 - A multi-select answer may pick one option. Fixed options that skip numbers go in a code block, so Markdown does not renumber them.
 - README: `/ask-user-question` is the manual command in Claude Code.
+- When the tool has no description field, the consequence goes after the option text.
 
 ## 2026-11-01
 

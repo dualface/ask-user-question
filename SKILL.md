@@ -18,7 +18,7 @@ Below, it is called AskUserQuestion.
 
 ## Rules
 
-When asking the user to make a choice, call AskUserQuestion, even when a rule requires numbered options. Number the labels. Give each option an action and its consequence (in the description field when using the tool). Put background in the reply body.
+When asking the user to make a choice, call AskUserQuestion, even when a rule requires numbered options. Number the labels. Give each option an action and its consequence. Put the consequence in the tool's description field; when the tool has none, append it to the option text. Put background in the reply body.
 
 Ask one question per reply by default; when a rule limits the number of questions, follow that rule. Ask a question with fixed options on its own.
 
