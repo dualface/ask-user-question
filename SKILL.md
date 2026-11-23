@@ -16,11 +16,11 @@ When the agent asks the user to choose, it uses its structured question tool: Cl
 
 - Call AskUserQuestion, even when a rule requires numbered options. Put background in the reply body.
 - Give each option a number, an action, and its consequence. The consequence goes in the description field, or after the option text when the tool has none.
-- Ask one question per reply by default, or as many as a rule allows. Ask a question with fixed options on its own.
+- Ask one question per reply by default; when a rule limits the number of questions, follow that rule. Ask a question with fixed options on its own.
 - Put the recommended option first and mark it `(Recommended)`. Fixed options keep their meaning, numbering, and order: do not fill gaps or move the recommended option, even if the tool says to list it first.
 - Write all option text, fixed options included, and the recommended tag in the user's current language (`（推荐）` in Chinese), unless a rule sets the output language.
 
-Fall back to a numbered text list, and state the reason in one sentence, only when:
+Fall back to a numbered text list, and state the reason in one sentence before the question, only when:
 
 - There is no AskUserQuestion, the call fails, or the tool does not support the answer type, such as multi-select.
 - The options or questions exceed the tool's limit and cannot reasonably be split. Never split or merge fixed options.
@@ -30,9 +30,9 @@ Fall back to a numbered text list, and state the reason in one sentence, only wh
 
 In a reply that asks a question, only questions and options carry numbers, and each answer number is unique.
 
-- One question: options `1.`, `2.`. Several questions: questions `1.`, `2.`, options `1a.`, `1b.`, `2a.`.
-- Other lists (items, findings, steps) use bullets, or letter labels when referenced: `A`, nested `A1`, `A1a`. If such a list must keep its numbers, show it in a reply without a question and ask later.
-- Options name the items they refer to with a short title: `Fix A1 (login timeout)`, or `Fix item 2 (login timeout)` for a numbered list in an earlier reply.
+- One question: options `1.`, `2.`. Several questions, only when a rule allows: questions `1.`, `2.`, options `1a.`, `1b.`, `2a.`.
+- Other lists (items, findings, steps) use bullets, or capital-letter labels when referenced: `A`, nested `A1`, `A1a`. If such a list must keep its numbers, show it in a reply without a question and ask later.
+- Options name the items they refer to by label and short title: `Fix A1 (login timeout)`. For a numbered list in an earlier reply, use its number and title: `Fix item 2 (login timeout)`.
 - In a text list, a multi-select question has `[ ]` after each option number, and the user replies with the numbers they pick, such as `1` or `1, 3`. A question without `[ ]` is single-choice. Fixed options that skip numbers go in a code block, because Markdown renumbers ordered lists.
 
 ## Examples
