@@ -4,10 +4,12 @@
 
 ### Added
 
-- In a reply that asks a question, numbers are reserved for options. Other lists in the reply (items, findings, steps, files) use bullets, or capital letters when they must be referenced.
-- Nested items extend the parent's label (`A1`, `A2`, then `A1a`). Item labels start with a capital letter and answer numbers start with a digit, so the two never look alike.
-- An "Examples" section with copyable formats: AskUserQuestion with an item list, a one-question text list, a multi-select text list with nested items, a several-question text list, and a question about a list in an earlier reply. The rules section also shows a wrong example.
-- Options that refer to items name them by label and a short title. Options that refer to a numbered list in an earlier reply add the item's title next to its number.
+- In a reply that asks a question, numbers belong to options only. Other lists use bullets or letter labels (`A`, nested `A1`, `A1a`), and options name the items they refer to.
+- An "Examples" section with copyable formats for AskUserQuestion, a multi-select text list, and a several-question text list.
+
+### Changed
+
+- Replaced the abstract numbering templates with the examples.
 
 ## 2026-11-01
 
