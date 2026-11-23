@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-23
+
+### Added
+
+- In a reply that asks a question, numbers are reserved for options. Other lists in the reply (items, findings, steps, files) use bullets, or capital letters when they must be referenced.
+- Nested items extend the parent's label (`A1`, `A2`, then `A1a`). Item labels start with a capital letter and answer numbers start with a digit, so the two never look alike.
+- Options that refer to items name them by label and a short title. Options that refer to a numbered list in an earlier reply add the item's title next to its number.
+
 ## 2026-11-01
 
 ### Added
