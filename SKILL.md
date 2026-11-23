@@ -41,17 +41,19 @@ The user answers with option numbers, so in a reply that asks a question, a numb
 - When an option refers to items, name each one by its label and a short title, for example `1. Fix A1 (login timeout) and B (Recommended)`.
 - When the question refers to a numbered list in an earlier reply, add the item's title wherever an option uses its number, for example `1. Fix item 2 (login timeout) (Recommended)`.
 
-  ```
-  Found these issues:
-  A. Login
-    A1. Login times out after 30 seconds.
-    A2. The error message is blank.
-  B. Logs are not rotated.
+Do not write this; a reply of `1` could mean either list:
 
-  Which issues should I fix?
-  1. Fix A1, A2, and B (Recommended) — All three fixes go in one commit.
-  2. Fix A (login) only — B stays as it is.
-  ```
+```
+Found these issues:
+1. Login times out after 30 seconds.
+2. Logs are not rotated.
+
+Which issue should I fix first?
+1. Login timeout (Recommended) — Users on slow networks can log in.
+2. Log rotation — Disk usage stops growing.
+```
+
+See "Examples" for the correct formats.
 
 ## Text Numbering
 
@@ -78,3 +80,96 @@ When falling back to a text list, state the reason in one sentence before the qu
 
 - Each answer's number is unique within the reply.
 - A question is single-choice unless its options carry `[ ]`. For a multi-select question, write `[ ]` after each option's number; the user replies with several numbers, such as `1, 3` or `1a, 1c`.
+
+## Examples
+
+Copy these formats. Replace the content and keep the structure. Write option text in the user's language.
+
+### AskUserQuestion with an item list in the reply
+
+Reply body:
+
+```
+Found these issues:
+A. Login
+  A1. Login times out after 30 seconds.
+  A2. The error message is blank.
+B. Logs are not rotated.
+```
+
+AskUserQuestion call:
+
+```
+question: Which issues should I fix?
+multiSelect: false
+options:
+  - label: 1. Fix A1, A2, and B (Recommended)
+    description: All three fixes go in one commit.
+  - label: 2. Fix A (login) only
+    description: B (log rotation) stays as it is.
+```
+
+### Text list, one question, flat items
+
+```
+This session runs in the background, so I am asking in text.
+
+Found these issues:
+A. Login times out after 30 seconds.
+B. Logs are not rotated.
+
+Which issue should I fix first?
+1. A (login timeout) (Recommended) — Users on slow networks can log in.
+2. B (log rotation) — Disk usage stops growing.
+```
+
+### Text list, one multi-select question, nested items
+
+```
+The AskUserQuestion call failed, so I am asking in text.
+
+Found these issues:
+A. Login
+  A1. Login times out after 30 seconds.
+  A2. The error message is blank.
+B. Logs
+  B1. Logs are not rotated.
+  B2. Debug logs are on in production.
+
+Which fixes should go in this release? Reply with one or more numbers, such as 1, 3.
+1. [ ] A1 (login timeout) (Recommended) — Users on slow networks can log in.
+2. [ ] A2 (blank error message) — Failed logins show the reason.
+3. [ ] B1 (log rotation) — Disk usage stops growing.
+4. [ ] B2 (debug logs) — Production logs drop to normal volume.
+```
+
+### Text list, several questions, nested items
+
+Only when the rules allow more than one question per reply.
+
+```
+This session runs in the background, so I am asking in text.
+
+Found these issues:
+A. Login
+  A1. Login times out after 30 seconds.
+  A2. The error message is blank.
+B. Logs are not rotated.
+
+1. How should I fix A1 (login timeout)?
+  1a. Raise the timeout to 120 seconds (Recommended) — Slow networks can finish logging in.
+  1b. Retry the request once — Login takes longer when the first attempt fails.
+2. How should the fixes be committed?
+  2a. One commit (Recommended) — A1, A2, and B ship together.
+  2b. One commit per item — Each fix can be reverted alone.
+```
+
+### Question about a numbered list in an earlier reply
+
+The earlier reply listed `1. Login timeout`, `2. Blank error message`, `3. Log rotation`.
+
+```
+Which item should I fix first?
+1. Item 1 (login timeout) (Recommended) — Users on slow networks can log in.
+2. Item 3 (log rotation) — Disk usage stops growing.
+```

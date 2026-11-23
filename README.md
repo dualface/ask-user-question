@@ -105,9 +105,9 @@ No activation is needed after installation. The agent loads this skill automatic
 
 ## Core files
 
-| Path       | Description                                                                    |
-| ---------- | ------------------------------------------------------------------------------ |
-| `SKILL.md` | Skill entry point: question rules, conditions for text lists, numbering format |
+| Path       | Description                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------------- |
+| `SKILL.md` | Skill entry point: question rules, conditions for text lists, numbering format, copyable examples |
 
 ---
 
