@@ -4,7 +4,7 @@
 
 ### Added
 
-- In a reply that asks a question, numbers belong to options only. Other lists use bullets or letter labels (`A`, nested `A1`, `A1a`), and options name the items they refer to.
+- In a reply that asks a question, only the questions and options carry numbers. Other lists use bullets or letter labels (`A`, nested `A1`, `A1a`). Options name the items they refer to, and add the title when an item must keep its number.
 - An "Examples" section with copyable formats for AskUserQuestion, a multi-select text list, and a several-question text list.
 
 ### Changed

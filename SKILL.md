@@ -34,10 +34,10 @@ Use a numbered text list only when:
 
 ## Keep Numbers for Options
 
-In a reply that asks a question, by tool or text, numbers belong to options only, so a reply of `1` has one meaning.
+In a reply that asks a question, by tool or text, only the questions and options carry numbers, so a reply of `1` or `1a` has one meaning.
 
 - Other lists in the reply (items, findings, steps) use bullets, or capital-letter labels when they must be referenced. Nested items extend the parent's label: `A1`, then `A1a`.
-- Options that refer to items name the label and a short title: `1. Fix A1 (login timeout) (Recommended)`. For a numbered list in an earlier reply, add the title next to the number: `1. Item 2 (login timeout)`.
+- Options that refer to items name the label and a short title: `1. Fix A1 (login timeout) (Recommended)`. When a list must keep its numbers (it is in an earlier reply, or a rule requires them), add the title next to each item number an option uses: `1. Item 2 (login timeout)`.
 
 ## Text Lists
 
@@ -62,8 +62,8 @@ B. Logs are not rotated.
 ```
 question: Which issues should I fix?
 options:
-  - label: 1. Fix A1, A2, and B (Recommended)
-    description: All three fixes go in one commit.
+  - label: 1. Fix all three (Recommended)
+    description: A1 (login timeout), A2 (blank error message), and B (log rotation) go in one commit.
   - label: 2. Fix A (login) only
     description: B (log rotation) stays as it is.
 ```
@@ -85,13 +85,13 @@ Which fixes should go in this release?
 3. [ ] B (log rotation) — Disk usage stops growing.
 ```
 
-Text list, several questions:
+Text list, several questions, after the same reason and items:
 
 ```
 1. How should I fix A1 (login timeout)?
   1a. Raise the timeout to 120 seconds (Recommended) — Slow networks can finish logging in.
   1b. Retry once — Login takes longer when the first attempt fails.
 2. How should the fixes be committed?
-  2a. One commit (Recommended) — A1, A2, and B ship together.
+  2a. One commit (Recommended) — All fixes ship together.
   2b. One commit per item — Each fix can be reverted alone.
 ```
