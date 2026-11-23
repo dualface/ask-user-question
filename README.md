@@ -42,7 +42,7 @@ Keep the log cleanup change?
 - **Tool first**: the agent uses the structured question tool by default and does not list text options in the reply.
 - **Decision-ready options**: labels are numbered, the recommended option comes first, and consequences go in the description field. When a rule fixes the options, their meaning, numbering, and order stay unchanged.
 - **One question at a time**: by default each reply asks one question; when a rule limits the number of questions, that rule applies.
-- **Explicit exceptions**: the agent falls back to a text list, and says why, only when the tool limit is exceeded and the question cannot be split, when there is no tool, the call fails, or the tool cannot express the question, or when the user cannot pick on the spot.
+- **Explicit exceptions**: the agent falls back to a text list, and says why, only when the tool limit is exceeded and the question cannot be split, when there is no tool, the call fails, or the tool does not support the answer type (for example, multi-select on a single-choice tool), or when the user cannot pick on the spot.
 - **Unambiguous numbers**: in a reply that asks a question, only questions and options are numbered, and each answer number is unique: `1` for one question, `1a`, `2b` for several. Other lists use bullets or letter labels (`A`, `B`, and `A1`, `A2` for nested items), so an answer is never mistaken for an item.
 
 ---
@@ -94,7 +94,7 @@ For other agents that support the `SKILL.md` convention, see their documentation
 
 ## Usage
 
-No activation is needed after installation. The agent loads this skill automatically, based on its description, when it is about to ask the user to decide, confirm, or choose. You can also type `/ask-user-question` manually.
+No activation is needed after installation. The agent loads this skill automatically, based on its description, when it is about to ask the user to decide, confirm, or choose. In Claude Code, you can also type `/ask-user-question` manually.
 
 ### Notes
 

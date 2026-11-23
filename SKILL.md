@@ -28,7 +28,7 @@ Write option text, including rule-fixed options, and the recommended tag in the 
 
 Use a numbered text list only when:
 
-- The current agent or session has no AskUserQuestion tool, the call fails, or the tool cannot express the question, for example a multi-select question when the tool is single-choice only.
+- The current agent or session has no AskUserQuestion tool, the call fails, or the tool does not support the answer type the question needs, for example a multi-select question on a single-choice tool.
 - The number of options or questions exceeds the AskUserQuestion limit and cannot reasonably be split (never split or merge fixed options).
 - The user cannot pick a tool answer on the spot: a headless session, a subagent, or a background session where the user can only reply by message. This does not apply when the user can answer directly in the session window.
 
@@ -44,7 +44,8 @@ In a reply that asks a question, by tool or text, only the questions and options
 ## Text Lists
 
 - State the reason for using text in one sentence before the question.
-- A multi-select question has `[ ]` after each option's number, and the user replies with several numbers, such as `1, 3`. A question without `[ ]` is single-choice.
+- A multi-select question has `[ ]` after each option's number, and the user replies with the numbers they pick, such as `1` or `1, 3`. A question without `[ ]` is single-choice.
+- When fixed options skip numbers, put the list in a code block. Markdown renumbers ordered lists, so `1.`, `3.` would display as `1.`, `2.`.
 
 ## Examples
 

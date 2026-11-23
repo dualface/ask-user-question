@@ -10,7 +10,9 @@
 
 - Replaced the numbering templates with examples for tool questions, multi-select text questions, and grouped text questions.
 - README: the structured question tool is the default, not used in every case.
-- Fall back to a text list when the tool cannot express the question, for example a multi-select question on a single-choice tool.
+- Fall back to a text list when the tool does not support the answer type the question needs, for example a multi-select question on a single-choice tool.
+- A multi-select answer may pick one option. Fixed options that skip numbers go in a code block, so Markdown does not renumber them.
+- README: `/ask-user-question` is the manual command in Claude Code.
 
 ## 2026-11-01
 
