@@ -28,7 +28,7 @@ Write option text, including rule-fixed options, and the recommended tag in the 
 
 Use a numbered text list only when:
 
-- The current agent or session has no AskUserQuestion tool, or the call fails.
+- The current agent or session has no AskUserQuestion tool, the call fails, or the tool cannot express the question, for example a multi-select question when the tool is single-choice only.
 - The number of options or questions exceeds the AskUserQuestion limit and cannot reasonably be split (never split or merge fixed options).
 - The user cannot pick a tool answer on the spot: a headless session, a subagent, or a background session where the user can only reply by message. This does not apply when the user can answer directly in the session window.
 
@@ -38,7 +38,7 @@ In a reply that asks a question, by tool or text, only the questions and options
 
 - One question: number the options `1.`, `2.`. Several questions, only when the rules allow: number the questions `1.`, `2.` and their options `1a.`, `1b.`, `2a.`.
 - Other lists in the reply (items, findings, steps) use bullets, or capital-letter labels when they must be referenced. Nested items extend the parent's label: `A1`, then `A1a`.
-- When a list must keep its numbers, for example because a rule requires them, show it in a reply without a question and ask in a later reply.
+- When another list (items, findings, steps) must keep its numbers, for example because a rule requires them, show it in a reply without a question and ask in a later reply.
 - Options that refer to items name the label and a short title: `1. Fix A1 (login timeout) (Recommended)`. For a numbered list in an earlier reply, add the title next to the item number: `1. Fix item 2 (login timeout)`.
 
 ## Text Lists
@@ -50,7 +50,7 @@ In a reply that asks a question, by tool or text, only the questions and options
 
 Copy the structure and replace the content.
 
-AskUserQuestion, with items in the reply body:
+AskUserQuestion, with items in the reply body. The call shows only the question and option text; fill the other fields the tool requires:
 
 ```
 Found these issues:

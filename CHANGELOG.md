@@ -4,12 +4,13 @@
 
 ### Added
 
-- In a reply that asks a question, by tool or text, only questions and options carry numbers, and each answer number is unique. Other lists use bullets or letter labels (`A`, nested `A1`, `A1a`). A list that must keep its numbers is shown in a reply without a question. Options name the items they refer to.
+- In a reply that asks a question, by tool or text, only questions and options carry numbers, and each answer number is unique. Other lists use bullets or letter labels (`A`, nested `A1`, `A1a`). When another list must keep its numbers, it is shown in a reply without a question. Options name the items they refer to.
 
 ### Changed
 
 - Replaced the numbering templates with examples for tool questions, multi-select text questions, and grouped text questions.
 - README: the structured question tool is the default, not used in every case.
+- Fall back to a text list when the tool cannot express the question, for example a multi-select question on a single-choice tool.
 
 ## 2026-11-01
 
