@@ -1,6 +1,16 @@
-# ask-user-question：请用户决定时用结构化提问工具
+<div align="center">
 
-[English](README.md) | 简体中文
+<img src="docs/images/ask-user-question-icon.svg" alt="ask-user-question logo" width="128">
+
+# ask-user-question
+
+让 AI Agent 请用户决定时优先调用结构化提问工具，不可用时按无歧义编号格式列出选项、推荐项与后果。
+
+[English](README.md) | **简体中文**
+
+</div>
+
+[![ask-user-question - 让 AI Agent 用结构化方式向你提问](docs/star-please.png)](https://github.com/dualface/ask-user-question)
 
 Agent 需要用户做决定时，会调用自带的结构化提问工具，让用户点选答案。
 
@@ -118,10 +128,14 @@ git clone https://github.com/dualface/ask-user-question.git ~/.claude/skills/ask
 
 ---
 
-## 作者的其他项目
+## 关于作者与更多项目
 
-欢迎体验作者 [dualface](https://dualface.dev/) 的其他项目：
+作者：**dualface** — [个人主页](https://dualface.dev/) | [X (@dualface)](https://x.com/dualface) | [电子邮件](mailto:dualface@gmail.com)
 
-- [Kander](https://github.com/dualface/kander)：规则驱动的多 Agent 看板调度，内置独立审核与交付门禁。
-- [Ullage](https://github.com/dualface/ullage-cli)：本地守护进程 + CLI，查看 Claude、ChatGPT、Grok、Cursor 等订阅的用量。
 - [QuickTUI](https://quicktui.ai/)：手机上的完整终端，适用于任何编码 Agent。自托管直连，单台主机免费。
+- [Kander](https://github.com/dualface/kander)：强规则驱动的多 Agent 看板调度，内置独立审核与交付门禁。
+- [Ullage](https://github.com/dualface/ullage-cli)：本地守护进程 + CLI，一屏查看 Claude、ChatGPT、Grok、Cursor 等 AI 订阅的剩余额度。
+- [ullage-win](https://github.com/dualface/ullage-win)：Windows 桌面悬浮小窗，实时显示 Ullage 守护进程的各订阅剩余额度。
+- [craft-skills](https://github.com/dualface/craft-skills)：面向 AI 编码 Agent 的纯文本工程与产品打磨 Skills（代码正确性、界面文案、UI 交互精修）。
+- [ste-zh](https://github.com/dualface/ste-zh)：让 Agent 按 ASD-STE100 原则用简体中文汇报结果，结论先行、状态词固定、写明是否验证。
+- [ste-zht](https://github.com/dualface/ste-zht)：ASD-STE100 简化技术中文规范的繁体中文（台灣用語）版本。
