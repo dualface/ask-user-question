@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07
+
+### Removed
+
+- Removed the text-list fallback exception for when options or questions exceed the tool's limit.
+
 ## 2026-11-23
 
 ### Added

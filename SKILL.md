@@ -23,7 +23,6 @@ When the agent asks the user to choose, it uses its structured question tool: Cl
 Fall back to a numbered text list, and state the reason in one sentence before the question, only when:
 
 - There is no AskUserQuestion, the call fails, or the tool does not support the answer type, such as multi-select.
-- The options or questions exceed the tool's limit and cannot reasonably be split. Never split or merge fixed options.
 - The user cannot pick on the spot: a headless session, a subagent, or a background session where the user can only reply by message.
 
 ## Numbering
